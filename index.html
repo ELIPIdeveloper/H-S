@@ -1,0 +1,112 @@
+/* Wedding E-Card React Component
+
+Single-file React component (default export)
+
+Uses Tailwind CSS for styling
+
+
+How to use:
+
+1. Paste this file into a React app (e.g., create-react-app, Next.js page, or Vite).
+
+
+2. Ensure Tailwind is configured in your project.
+
+
+3. Replace AUDIO_SRC with your audio file URL (mp3). For browsers' autoplay policy, audio will play when user clicks to open the envelope.
+
+
+4. Customize names, message, colors and background as you like.
+
+
+
+Features:
+
+Animated envelope that "opens" on click
+
+Card slides out from the envelope
+
+Music plays when envelope is opened
+
+Responsive and mobile-friendly */
+
+
+import React, { useRef, useState } from "react";
+
+const AUDIO_SRC = "https://example.com/your-wedding-song.mp3"; // <- replace with your audio URL
+
+export default function WeddingECard() { const [opened, setOpened] = useState(false); const audioRef = useRef(null);
+
+const handleOpen = () => { setOpened(true); // try to play audio (will succeed after user interaction) try { audioRef.current && audioRef.current.play(); } catch (e) { // ignore play errors (browser policies) console.warn("Audio play failed:", e); } };
+
+return ( <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-white via-pink-50 to-pink-100 p-6"> <div className="w-full max-w-xl"> <div className="relative"> {/* Envelope container /} <div className="flex justify-center"> <div className={relative w-80 md:w-96 h-52 transition-all duration-700 ease-in-out transform ${opened ? "translate-y-6" : "translate-y-0"}} > {/ Back of envelope (visible behind card) */} <div className="absolute inset-0 bg-white border border-gray-200 rounded-2xl shadow-md"></div>
+
+{/* Card that slides out */}
+          <div
+            className={`absolute left-1/2 transform -translate-x-1/2 top-6 w-72 md:w-80 h-40 bg-white rounded-lg shadow-lg p-6 transition-all duration-700 ease-in-out ${opened ? "-translate-y-36 opacity-100" : "translate-y-0 opacity-0"}`}
+            style={{ zIndex: 30 }}
+          >
+            <div className="flex flex-col h-full justify-between">
+              <div>
+                <h2 className="text-2xl md:text-3xl font-serif text-rose-600">عسل & مهدی</h2>
+                <p className="mt-2 text-sm md:text-base text-gray-600">ما خوشحالیم که شما در روز ویژه‌مان همراه ما هستید.</p>
+              </div>
+              <div className="text-right">
+                <p className="text-xs text-gray-500">جمعه ۳۰ مهر ۱۴۰۴ — ساعت ۱۸:۳۰</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Envelope front (interactive) */}
+          <button
+            onClick={handleOpen}
+            className={`relative w-full h-full bg-gradient-to-br from-rose-100 to-rose-50 rounded-2xl border border-rose-200 overflow-hidden focus:outline-none shadow-lg`}
+            aria-label={opened ? "پاکت باز شد" : "پاکت را باز کنید"}
+          >
+            {/* flap */}
+            <div
+              className={`absolute inset-x-0 top-0 h-1/2 transform origin-top transition-transform duration-700 ease-in-out ${opened ? "-rotate-x-180 -translate-y-full" : "rotate-0"}`}
+              style={{ perspective: 600 }}
+            >
+              {/* Using a pseudo 3D effect with CSS transform */}
+              <div className={`w-full h-full rounded-t-2xl bg-white border-b border-rose-200 flex items-center justify-center`}>
+                <div className="text-center p-4">
+                  <p className="text-sm text-rose-600">Invitation</p>
+                  <p className="text-xs text-gray-400">کلیک کنید تا پاکت باز شود</p>
+                </div>
+              </div>
+            </div>
+
+            {/* envelope front design */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="text-center">
+                <div className="text-xl md:text-2xl font-semibold">عسل & مهدی</div>
+                <div className="mt-2 text-xs md:text-sm text-gray-500">دعوتنامهٔ رسمی عروسی</div>
+              </div>
+            </div>
+          </button>
+
+          {/* decorative ribbon */}
+          <div className="absolute left-1/2 transform -translate-x-1/2 bottom-2 w-56 h-6 bg-gradient-to-r from-yellow-200 via-yellow-100 to-yellow-200 rounded-full shadow-sm opacity-80"></div>
+        </div>
+      </div>
+
+      {/* Optional overlay text or CTA */}
+      <div className="mt-8 text-center">
+        {!opened ? (
+          <p className="text-sm text-gray-600">روی پاکت کلیک کن تا کارت بیرون بیاد و موزیک پخش بشه 🎵</p>
+        ) : (
+          <p className="text-sm text-gray-600">مبارک باد! کارت باز شد — برای توقف موزیک دکمهٔ پخش/مکث را فشار بدید.</p>
+        )}
+      </div>
+
+      {/* Audio controls (hidden but accessible) */}
+      <div className="mt-4 flex justify-center">
+        <audio ref={audioRef} src={AUDIO_SRC} controls preload="none" />
+      </div>
+    </div>
+  </div>
+</div>
+
+); }
+
